@@ -1,0 +1,1286 @@
+local OrionLib = loadstring(game:HttpGet('https://pastebin.com/raw/xLRUSiKx'))()
+local Window = OrionLib:MakeWindow({Name = "耀城脚本汉化中心", HidePremium = false, SaveConfig = true,IntroText = "你好👋", ConfigFolder = "耀城脚本汉化中心"})
+Name = "暴力区",
+Icon = "rbxassetid://4483345998",
+PremiumOnly = false
+})
+Tab:AddButton({
+Name = "暴力区较强脚本",	
+Callback = function()
+-- nxp hub: 暴力区
+local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/fuckg1thub/Fluent-Inspired-UI/refs/heads/main/fiui.luau"))()
+local window = library.Window("NXP 工具库（V1）", "暴力区", "rbxassetid://118689160394652", false, Color3.fromRGB(150, 63, 204))
+local visualTab = window:Tab("视觉", "rbxassetid://101966922795157")
+local visualSection = visualTab:AddSection("杀手透视")
+local players = game:GetService("Players")
+local localPlayer = players.LocalPlayer
+local function getKillerModel()
+for i, v in pairs(players:GetPlayers()) do
+if tostring(v.Team) == "Killer" then
+return v.Character
+end
+end
+end
+--[[
+local args = {
+game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart"),
+true
+}
+game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Healing"):WaitForChild("HealEvent"):FireServer(unpack(args))
+]]
+visualSection.Toggle("杀手透视", function(bool)
+_G.killers = bool
+task.spawn(function()
+while task.wait() do
+if _G.killers == true then
+local v = getKillerModel()
+if v then
+if not v:FindFirstChild("iskiddedfromneptz") then
+local hl = Instance.new("Highlight", v)
+hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+hl.Name = "iskiddedfromneptz"
+end
+end
+else
+local v = getKillerModel()
+if v then
+if v:FindFirstChild("iskiddedfromneptz") then
+v.iskiddedfromneptz:Destroy()
+end
+end
+break
+end
+end
+end)
+end)
+visualSection.Toggle("杀手名称标签", function(bool)
+_G.killerNametags = bool
+task.spawn(function()
+while task.wait() do
+if _G.killerNametags then
+pcall(function()
+local v = getKillerModel()
+if v and not v:FindFirstChild("nametag") then
+local bb = Instance.new("BillboardGui", v)
+bb.Size = UDim2.new(4, 0, 1, 0)
+bb.AlwaysOnTop = true
+bb.Name = "nametag"
+local text = Instance.new("TextLabel", bb)
+text.TextColor3 = Color3.fromRGB(255, 255, 255)
+text.TextStrokeTransparency = 0
+text.Text = "杀手"
+text.TextSize = 20
+text.BackgroundTransparency = 1
+text.Size = UDim2.new(1, 0, 1, 0)
+end
+end)
+else
+pcall(function()
+local v = getKillerModel()
+if v and v:FindFirstChild("nametag") then
+v.nametag:Destroy()
+end
+end)
+break
+end
+end
+end)
+end)
+local generatorsSection = visualTab:AddSection("发电机透视")
+generatorsSection.Toggle("发电机透视", function(bool)
+_G.generators = bool
+task.spawn(function()
+while task.wait() do
+if _G.generators then
+pcall(function()
+for i, v in pairs(workspace.Map:GetChildren()) do
+if v.Name == "Generator" and not v:FindFirstChild("iskiddedfromneptz") then
+local hl = Instance.new("Highlight", v)
+hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+hl.Name = "iskiddedfromneptz"
+hl.FillColor = Color3.fromRGB(255, 255, 51)
+end
+end
+end)
+else
+pcall(function()
+for i, v in pairs(workspace.Map:GetChildren()) do
+if v.Name == "Generator" and v:FindFirstChild("iskiddedfromneptz") then
+v.iskiddedfromneptz:Destroy()
+end
+end
+end)
+break
+end
+end
+end)
+end)
+generatorsSection.Toggle("发电机名称标签", function(bool)
+_G.generatorstag = bool
+task.spawn(function()
+while task.wait() do
+if _G.generatorstag then
+local suc, res=  pcall(function()
+for i, v in pairs(workspace.Map:GetChildren()) do
+if v.Name == "Generator" and not v:FindFirstChild("nametag",true) then
+local bb = Instance.new("BillboardGui", v.HitBox)
+bb.Size = UDim2.new(4, 0, 1, 0)
+bb.AlwaysOnTop = true
+bb.Name = "nametag"
+local text = Instance.new("TextLabel", bb)
+text.TextColor3 = Color3.fromRGB(255, 255, 255)
+text.TextStrokeTransparency = 0
+text.Text = "发电机"
+text.TextSize = 20
+text.BackgroundTransparency = 1
+text.Size = UDim2.new(1, 0, 1, 0)
+elseif v:FindFirstChild("nametag",true) and v.Name == "Generator" then
+end
+end
+end)
+else
+pcall(function()
+for i, v in pairs(workspace.Map:GetChildren()) do
+if v.Name == "Generator" and v:FindFirstChild("nametag",true) then
+v.nametag:Destroy()
+end
+end
+end)
+break
+end
+end
+end)
+end)
+local survivorsSection = visualTab:AddSection("幸存者透视")
+survivorsSection.Toggle("幸存者透视", function(bool)
+_G.survivors = bool
+task.spawn(function()
+while task.wait() do
+if _G.survivors == true then
+for i, v in pairs(players:GetPlayers()) do
+if tostring(v.Team) ~= "Killer" and v.Character and not v.Character:FindFirstChild("iskiddedfromneptz") then
+local hl = Instance.new("Highlight", v.Character)
+hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+hl.Name = "iskiddedfromneptz"
+hl.FillColor = Color3.fromRGB(0, 0, 255)
+end
+end
+else
+for i, v in pairs(players:GetPlayers()) do
+if tostring(v.Team) ~= "Killer" and v.Character and v.Character:FindFirstChild("iskiddedfromneptz") then
+v.Character.iskiddedfromneptz:Destroy()
+end
+end
+break
+end
+end
+end)
+end)
+local playerTab = window:Tab("本地玩家", "rbxassetid://73140121358767")
+local speedSection = playerTab:AddSection("速度")
+local yeahvariable = 0
+speedSection.Slider("速度值", 16, 16, 100, function (s)
+yeahvariable = s
+end)
+speedSection.Toggle("速度开关", function (s)
+_G.mhhmmm = s
+task.spawn(function ()
+while task.wait() do
+if not _G.mhhmmm then break end
+local humanoid = localPlayer.Character and localPlayer.Character:FindFirstChild("Humanoid")
+if humanoid and humanoid.MoveDirection ~= Vector3.zero then
+localPlayer.Character:TranslateBy(humanoid.MoveDirection * yeahvariable * game:GetService("RunService").RenderStepped:Wait())
+end
+end
+end)
+end)
+playerTab:AddSection("穿墙").Toggle("启用穿墙", function (s)
+_G.nokia = s
+local cachey = {}
+task.spawn(function ()
+while task.wait() do
+if not _G.nokia then
+for i, v in pairs(cachey) do
+v.CanCollide = true
+end
+break
+end
+if localPlayer.Character then
+for i, v in pairs(localPlayer.Character:GetChildren()) do
+if v:IsA("BasePart") then
+cachey[v] = v
+v.CanCollide = false
+end
+end
+end
+end
+end)
+end)
+playerTab:AddSection("无限跳跃").Toggle("无限跳跃", function (s)
+if s == false then
+return _G.connection:Disconnect()
+end
+_G.connection = game:GetService("UserInputService").JumpRequest:Connect(function ()
+pcall(function ()
+localPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+end)
+end)
+end)
+local old
+old = hookmetamethod(game, "__namecall", function (self, ...)
+if _G.antiFail and tostring(self) == "SkillCheckResultEvent" and not checkcaller() then
+return
+end
+return old(self, ...)
+end)
+local miscTab = window:Tab("杂项", "rbxassetid://85291691462928")
+local miscSection = miscTab:AddSection("杂项功能")
+miscSection.Toggle("技能检查不失败", function (s)
+_G.antiFail = s
+end)
+--[[miscSection.Toggle("自动治疗（有bug）", function (s)
+_G.autoHeal = s
+task.spawn(function ()
+while _G.autoHeal and task.wait() do
+local args = {
+game:GetService("Players").LocalPlayer.Character:WaitForChild("HumanoidRootPart"),
+true
+}
+game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Healing"):WaitForChild("HealEvent"):FireServer(unpack(args))
+end
+end)
+end)]]
+miscSection.Toggle("允许跳跃", function (s)
+_G.mhhmmm2 = s
+task.spawn(function ()
+while task.wait() do
+if not _G.mhhmmm2 then break end
+local humanoid = localPlayer.Character and localPlayer.Character:FindFirstChild("Humanoid")
+if humanoid then
+humanoid.JumpPower = 50
+end
+end
+end)
+end)
+miscSection.Button("无雾气", function ()
+for i,v in pairs(game.Lighting:GetDescendants()) do
+if not v:IsA("Atmosphere") then continue end
+v:Destroy()
+end
+game.Lighting.FogEnd = 999999
+end)
+miscSection.Button("自杀", function ()
+pcall(function ()
+localPlayer.Character:BreakJoints()
+end)
+end)
+miscSection.Button("重新加入", function ()
+pcall(function ()
+game:GetService("TeleportService"):Teleport(game.PlaceId, localPlayer)
+end)
+end)
+end
+})local Tab = Window:MakeTab({ 
+Name = "被遗弃",
+Icon = "rbxassetid://4483345998",
+PremiumOnly = false
+})
+Tab:AddButton({	
+Name = "被遗弃op脚本",	
+Callback = function()
+--[[ $$\ $$\ $$\ $$ | _| $$ | $$$$$$$\ $$$$$$\ $$$$$$\ $$$$$$\ $$\ $$\ $$$$$$$\ $$$$$$\ $$$$$$$\ $$$$$$$\ $$$$$$\ $$\ $$$$$$\ $$$$$$\ $$$$$$$\ $$ __$$\ $$ __$$\ $$ __\\_ | $$ | $$ |$$ __$$\ $$ __$$\ $$ _____|$$ _|$$ $$\ $$ |$$ \\_ | $$ _____| $$ | $$ |$$$$$$$$ |$$ / $$ | $$ | $$ | $$ |$$ | $$ |$$$$$$$$ |$$$$$$\ $$ / $$ | _|$$ |$$ / $$ | $$ | $$$$$$\ $$ | $$ |$$ |$$ | $$ | $$ |$$\ $$ | $$ |$$ | $$ |$$ | _$$\ $$ | $$ | $$ |$$ | $$ | $$ |\ $$ | $$ |$$$$$$$\ $$$$$$$ | $$$$ |$$$$$$ |$$ | $$ |$$$$$$$\ $$$$$$$ |$$$$$$$\ $$ | $$ |$$$$$$$ | $$$$ |$$$$$$$ | _| _| _|$$ _/ _/ _/ _| _| _|_/ _|_| _|$$ / _/ _/ $$ | $$ | $$ | $$ | _| __| ]]
+ 
+-- 将界面切换为更简洁的样式
+-- 对自动发电机功能做了小调整（现在会检查是否真的开始使用它，而且速度确实快了一倍）
+-- 新增杂项标签页（包含允许跳跃、无雾气、重置角色、重新加入）
+-- 新增无限跳跃（挺烂的哈哈）
+-- 修复了“全杀”功能在卡在同一玩家超过15秒后不会停止的问题
+-- 新增1x1x1弹窗清除
+-- 新增自动启动发电机
+-- 新增发电机名称标签
+-- 新增自动掷硬币
+-- 新增幸存者可进入仅限杀手的入口（之前忘了列出来）
+-- 修复了发电机传送会穿墙并导致被踢出的问题
+-- 新增执行时的酷炫加载动画
+-- 新增传送至随机幸存者
+-- 新增始终冲刺
+-- 新增快速冲刺（可通过滑块配置）
+-- 新增瞄准辅助（概率/酷小孩模式）
+-- 新增杀手表情动作
+-- 新增完成当前发电机（按钮）
+-- 新增传送至随机物品
+-- 修复了杀手的瞄准辅助在目标不在屏幕上时仍会锁定的问题
+-- 新增自动拾取附近物品
+-- 新增拾取全部物品
+-- 新增完成所有发电机
+-- 修复了“完成所有发电机”功能仅选择中心位置（即便有人在那里）的问题
+-- 修复了自动完成发电机功能（抱歉）
+-- 再次切换了界面（让ChatGPT帮忙移植到黑曜石风格）
+-- 启动画面
+loadstring(game:HttpGet("https://pastefy.app/UoGeqUn1/raw"))()(
+"Forsaken",
+"Forsaken脚本由neptunescripts制作！\nrscripts: @ntu\nscriptblox: @newdiscordacount129"
+).Wait()
+-- 黑曜石库（Example.lua风格）
+local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
+local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
+local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
+-- 窗口
+local Window = Library:CreateWindow({
+Title = "NXP工具库V2",
+Footer = "Forsaken",
+Icon = "rbxassetid://130931198530758",
+NotifySide = "右侧",
+ShowCustomCursor = true,
+Size = UDim2.fromOffset(736, 361)
+})
+-- 标签页
+local Tabs = {
+ReadMe = Window:AddTab("说明", "info"),
+Main = Window:AddTab("主要功能", "zap"),
+["Local Player"] = Window:AddTab("本地玩家", "user"),
+Killer = Window:AddTab("杀手", "skull"),
+Teleport = Window:AddTab("传送", "map"),
+Misc = Window:AddTab("杂项", "settings"),
+["UI Settings"] = Window:AddTab("界面设置", "settings"),
+}
+-- ===== 非界面辅助工具/状态 =====
+local isKiller, isSurvivor, killerModel
+task.spawn(function()
+while task.wait() do
+if workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Killers") then
+for _, v in pairs(workspace.Players.Killers:GetChildren()) do
+if v:GetAttribute("Username") and game.Players:FindFirstChild(v:GetAttribute("Username")) then
+killerModel = v
+end
+if v:GetAttribute("Username") == game.Players.LocalPlayer.Name then
+isKiller = true
+end
+end
+isSurvivor = not isKiller
+end
+end
+end)
+local function getClosestSurvivorToMouse(x, y)
+local closestDistance = math.huge
+local closestSurvivor = nil
+local cam = workspace.CurrentCamera
+if workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Survivors") then
+for _, v in pairs(workspace.Players.Survivors:GetChildren()) do
+if v:GetAttribute("Username") ~= game.Players.LocalPlayer.Name then
+if v:FindFirstChild("HumanoidRootPart")then
+local nihpos = v.HumanoidRootPart.Position
+local vector, onScreen = cam:WorldToViewportPoint(nihpos)
+if onScreen then
+local mag = (Vector2.new(x, y) - Vector2.new(vector.X, vector.Y)).Magnitude
+if mag < closestDistance then
+closestDistance = mag
+closestSurvivor = v
+end
+end
+end
+end
+end
+end
+return closestSurvivor
+end
+-- ========== 说明标签页 ==========
+do
+local Credits = Tabs.ReadMe:AddLeftGroupbox("致谢")
+Credits:AddButton({ Text = "💓 由neptunescripts制作 :3", Func = function() end })
+Credits:AddButton({ Text = "rscripts: @NXPHub", Func = function() setclipboard("https://rscripts.net/@NXPHub") end })
+Credits:AddButton({ Text = "我的scriptblox账号被封了 :(", Func = function()  end })
+end
+-- ========== 主要功能标签页 ==========
+local GeneratorsGroup = Tabs.Main:AddLeftGroupbox("发电机")
+local KillersGroup = Tabs.Main:AddRightGroupbox("杀手")
+local SurvivorsGroup = Tabs.Main:AddRightGroupbox("幸存者")
+local ItemsGroup = Tabs.Main:AddLeftGroupbox("物品")
+local AimbotGroup = Tabs.Main:AddRightGroupbox("瞄准辅助")
+-- 发电机：透视
+GeneratorsGroup:AddToggle("GeneratorsESP", {
+Text = "发电机透视",
+Default = false,
+Callback = function(bool)
+_G.generators = bool
+task.spawn(function()
+while task.wait() do
+if _G.generators then
+pcall(function()
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") and workspace.Map.Ingame:FindFirstChild("Map") then
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v.Name == "Generator" and not v:FindFirstChild("iskiddedfromneptz") then
+local hl = Instance.new("Highlight", v)
+hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+hl.Name = "iskiddedfromneptz"
+hl.FillColor = Color3.fromRGB(255, 255, 51)
+elseif v:FindFirstChild("iskiddedfromneptz") and v.Name == "Generator" then
+if v:FindFirstChild("Progress") and v.Progress.Value >= 100 then
+v.iskiddedfromneptz.FillColor = Color3.fromRGB(0, 255, 0)
+end
+end
+end
+end
+end)
+else
+pcall(function()
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") and workspace.Map.Ingame:FindFirstChild("Map") then
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v.Name == "Generator" and v:FindFirstChild("iskiddedfromneptz") then
+v.iskiddedfromneptz:Destroy()
+end
+end
+end
+end)
+break
+end
+end
+end)
+end
+})
+-- 发电机：名称标签
+GeneratorsGroup:AddToggle("GeneratorsNametags", {
+Text = "发电机名称标签",
+Default = false,
+Callback = function(bool)
+_G.generatorstag = bool
+task.spawn(function()
+while task.wait() do
+if _G.generatorstag then
+pcall(function()
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") and workspace.Map.Ingame:FindFirstChild("Map") then
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v.Name == "Generator" and not v:FindFirstChild("nametag") then
+local bb = Instance.new("BillboardGui", v)
+bb.Size = UDim2.new(4, 0, 1, 0)
+bb.AlwaysOnTop = true
+bb.Name = "nametag"
+local text = Instance.new("TextLabel", bb)
+text.TextColor3 = Color3.fromRGB(255, 255, 255)
+text.TextStrokeTransparency = 0
+text.Text = "发电机（" .. (v:FindFirstChild("Progress") and v.Progress.Value or 0) .. "%" .. "）"
+text.TextSize = 20
+text.BackgroundTransparency = 1
+text.Size = UDim2.new(1, 0, 1, 0)
+elseif v:FindFirstChild("nametag") and v.Name == "Generator" then
+if v:FindFirstChild("Progress") then
+v.nametag.TextLabel.Text = "发电机（" .. v.Progress.Value .. "%" .. "）"
+end
+end
+end
+end
+end)
+else
+pcall(function()
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") and workspace.Map.Ingame:FindFirstChild("Map") then
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v.Name == "Generator" and v:FindFirstChild("nametag") then
+v.nametag:Destroy()
+end
+end
+end
+end)
+break
+end
+end
+end)
+end
+})
+-- 自动完成发电机
+local generatorsDid = {}
+local activelyAutoing = false
+GeneratorsGroup:AddToggle("AutoCompleteGenerator", {
+Text = "自动完成发电机",
+Default = false,
+Callback = function(bool)
+_G.instantGenerator = bool
+task.spawn(function()
+while _G.instantGenerator and task.wait() do
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") and workspace.Map.Ingame:FindFirstChild("Map") then
+pcall(function()
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if not generatorsDid[v] and v.Name == "Generator" and v:FindFirstChild("Scripts") and v.Scripts:FindFirstChild("Client") then
+generatorsDid[v] = true
+local old; old = hookfunction(getsenv(v.Scripts.Client).toggleGeneratorState, function(a)
+if checkcaller() then return old(a) end
+if not _G.instantGenerator then return old(a) end
+if a ~= "enter" then return old("leave") end
+local ou = v.Remotes.RF:InvokeServer("enter")
+if ou ~= "fixing" then return end
+activelyAutoing = true
+for i = 1, 4 do
+if v.Progress.Value >= 100 then break end
+game.StarterGui:SetCore("SendNotification", { Title = "发电机", Text = tostring(i), Duration = 9 })
+v.Remotes.RE:FireServer()
+task.wait(1.2)
+end
+activelyAutoing = false
+return ""
+end)
+end
+end
+end)
+end
+end
+end)
+end
+})
+-- 自动启动发电机
+GeneratorsGroup:AddToggle("AutoStartGenerator", {
+Text = "自动启动发电机",
+Default = false,
+Callback = function(bool)
+_G.autoGen = bool
+task.spawn(function()
+while _G.autoGen and task.wait() do
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") and workspace.Map.Ingame:FindFirstChild("Map") then
+pcall(function()
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v.Name == "Generator" then
+pcall(function ()
+local function continue()
+if game.Players.LocalPlayer.PlayerGui:FindFirstChild("PuzzleUI") then return end
+if activelyAutoing then return end
+if v.Main:FindFirstChild("Prompt") then
+fireproximityprompt(v.Main.Prompt)
+end
+task.wait(1)
+end
+local hello = v.Positions.Center.Position
+local hello2 = v.Positions.Right.Position
+local hello3 = v.Positions.Left.Position
+local lp = game.Players.LocalPlayer
+if not lp.Character or not lp.Character:FindFirstChild("HumanoidRootPart") then return end
+local pos = lp.Character.HumanoidRootPart.Position
+if (pos - hello).Magnitude <= 4 then
+continue()
+elseif (pos - hello2).Magnitude <= 4 then
+continue()
+elseif (pos - hello3).Magnitude <= 4 then
+continue()
+end
+end)
+end
+end
+end)
+end
+end
+end)
+end
+})
+-- 完成当前发电机
+GeneratorsGroup:AddButton({
+Text = "完成当前发电机",
+Func = function()
+if activelyAutoing then return end
+pcall(function()
+if not (workspace.Map and workspace.Map.Ingame and workspace.Map.Ingame.Map) then return end
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v.Name == "Generator" then
+pcall(function ()
+if game.Players.LocalPlayer.PlayerGui:FindFirstChild("PuzzleUI") then
+local hello = v.Positions.Center.Position
+if (game.Players.LocalPlayer.Character.HumanoidRootPart.Position - hello).Magnitude <= 21 then
+for i = 1, 4 do
+if v.Progress.Value >= 100 then break end
+if activelyAutoing then return end
+if not game.Players.LocalPlayer.PlayerGui:FindFirstChild("PuzzleUI") then break end
+game.StarterGui:SetCore("SendNotification", { Title = "发电机", Text = tostring(i), Duration = 9 })
+v.Remotes.RE:FireServer()
+task.wait(1.2)
+end
+end
+end
+end)
+end
+end
+end)
+end
+})
+-- 完成所有发电机
+GeneratorsGroup:AddButton({
+Text = "完成所有发电机",
+Func = function()
+if activelyAutoing then return end
+pcall(function()
+if not (workspace.Map and workspace.Map.Ingame and workspace.Map.Ingame.Map) then return end
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v.Name == "Generator" then
+pcall(function ()
+if v.Progress.Value >= 100 then return end
+local function checkOccupance(pos)
+if not (workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Survivors")) then return false end
+for _, sv in pairs(workspace.Players.Survivors:GetChildren()) do
+if sv:FindFirstChild("HumanoidRootPart") then
+if sv ~= game.Players.LocalPlayer then
+if (sv.HumanoidRootPart.Position - pos).Magnitude <= 6 then
+return true
+end
+end
+end
+end
+return false
+end
+local centerOccupied, rightOccupied, leftOccupied =
+checkOccupance(v.Positions.Center.Position),
+checkOccupance(v.Positions.Right.Position),
+checkOccupance(v.Positions.Left.Position)
+if centerOccupied and rightOccupied and leftOccupied then return end
+if not centerOccupied then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.Positions.Center.CFrame
+elseif not rightOccupied then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.Positions.Right.CFrame
+else
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.Positions.Left.CFrame
+end
+task.wait(0.2)
+v.Remotes.RF:InvokeServer("enter")
+for j = 1, 4 do
+if v.Progress.Value >= 100 then break end
+if activelyAutoing then return end
+game.StarterGui:SetCore("SendNotification", { Title = "发电机", Text = tostring(j), Duration = 9 })
+v.Remotes.RE:FireServer()
+task.wait(1.2)
+end
+end)
+end
+end
+end)
+end
+})
+-- 瞄准辅助
+local aimbotHeld = false
+local uis = game:GetService("UserInputService")
+uis.InputBegan:Connect(function (i)
+if i.UserInputType == Enum.UserInputType.MouseButton2 then
+aimbotHeld = true
+end
+end)
+uis.InputEnded:Connect(function (i)
+if i.UserInputType == Enum.UserInputType.MouseButton2 then
+aimbotHeld = false
+end
+end)
+AimbotGroup:AddToggle("Aimbot", {
+Text = "瞄准辅助",
+Default = false,
+Callback = function (bool)
+_G.aimbot = bool
+if bool then
+game.StarterGui:SetCore("SendNotification", { Title = "瞄准辅助已启用", Text = "瞄准辅助已开启，按住右键即可锁定幸存者或杀手", Duration = 9 })
+end
+task.spawn(function()
+while _G.aimbot do
+if aimbotHeld then
+local cam = workspace.CurrentCamera
+if isKiller then
+local mouse = game.Players.LocalPlayer:GetMouse()
+local x, y = mouse.X, mouse.Y
+local v = getClosestSurvivorToMouse(x, y)
+if v then
+local root = v.HumanoidRootPart
+cam.CFrame = CFrame.new(cam.CFrame.Position, root.Position)
+end
+elseif isSurvivor then
+if killerModel and ({cam:WorldToViewportPoint(killerModel.HumanoidRootPart.Position)})[2] then
+cam.CFrame = CFrame.new(cam.CFrame.Position, killerModel.HumanoidRootPart.Position)
+end
+end
+end
+task.wait()
+end
+end)
+end
+})
+-- 杀手透视
+KillersGroup:AddToggle("KillerESP", {
+Text = "杀手透视",
+Default = false,
+Callback = function(bool)
+_G.killers = bool
+task.spawn(function()
+while task.wait() do
+if _G.killers == true then
+if workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Killers") then
+for _, v in pairs(workspace.Players.Killers:GetChildren()) do
+if not v:FindFirstChild("iskiddedfromneptz") then
+local hl = Instance.new("Highlight", v)
+hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+hl.Name = "iskiddedfromneptz"
+end
+end
+end
+else
+if workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Killers") then
+for _, v in pairs(workspace.Players.Killers:GetChildren()) do
+if v:FindFirstChild("iskiddedfromneptz") then
+v.iskiddedfromneptz:Destroy()
+end
+end
+end
+break
+end
+end
+end)
+end
+})
+-- 幸存者透视 + 掷硬币
+SurvivorsGroup:AddToggle("SurvivorESP", {
+Text = "幸存者透视",
+Default = false,
+Callback = function(bool)
+_G.survivors = bool
+task.spawn(function()
+while task.wait() do
+if _G.survivors == true then
+if workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Survivors") then
+for _, v in pairs(workspace.Players.Survivors:GetChildren()) do
+if not v:FindFirstChild("iskiddedfromneptz") then
+local hl = Instance.new("Highlight", v)
+hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+hl.Name = "iskiddedfromneptz"
+hl.FillColor = Color3.fromRGB(0, 0, 255)
+end
+end
+end
+else
+if workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Survivors") then
+for _, v in pairs(workspace.Players.Survivors:GetChildren()) do
+if v:FindFirstChild("iskiddedfromneptz") then
+v.iskiddedfromneptz:Destroy()
+end
+end
+end
+break
+end
+end
+end)
+end
+})
+SurvivorsGroup:AddToggle("AutoCoinFlip", {
+Text = "自动掷硬币",
+Default = false,
+Callback = function (cool)
+_G.coin = cool
+task.spawn(function ()
+while _G.coin and task.wait(2.1) do
+game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Network"):WaitForChild("RemoteEvent"):FireServer("UseActorAbility", "CoinFlip")
+end
+end)
+end
+})
+-- 物品透视 / 拾取
+ItemsGroup:AddToggle("ItemsESP", {
+Text = "物品透视",
+Default = false,
+Callback = function(bool)
+_G.items = bool
+task.spawn(function()
+while task.wait() do
+if _G.items == true then
+pcall(function()
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") then
+for _, v in pairs(workspace.Map.Ingame:GetDescendants()) do
+if v:IsA("Tool") and not v:FindFirstChild("iskiddedfromneptz") then
+local hl = Instance.new("Highlight", v)
+hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+hl.Name = "iskiddedfromneptz"
+hl.FillColor = Color3.fromRGB(0, 255, 255)
+end
+end
+end
+end)
+else
+pcall(function()
+if workspace:FindChild("Map") and workspace.Map:FindFirstChild("Ingame") and workspace.Map.Ingame:FindFirstChild("Map") then
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v:IsA("Tool") and v:FindFirstChild("iskiddedfromneptz") then
+v.iskiddedfromneptz:Destroy()
+end
+end
+end
+end)
+break
+end
+end
+end)
+end
+})
+ItemsGroup:AddToggle("AutoPickUpNearItems", {
+Text = "自动拾取附近物品",
+Default = false,
+Callback = function (call)
+_G.pickUpNear = call
+task.spawn(function()
+while _G.pickUpNear and task.wait() do
+pcall(function()
+if isKiller then return end
+local items = {}
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") then
+for _, v in pairs(workspace.Map.Ingame:GetDescendants()) do
+if v:IsA("Tool") and v:FindFirstChild("ItemRoot") then
+table.insert(items, v.ItemRoot)
+end
+end
+end
+for _, itemRoot in pairs(items) do
+local lp = game.Players.LocalPlayer
+if lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then
+local magnitude = (lp.Character.HumanoidRootPart.Position - itemRoot.Position).Magnitude
+if magnitude <= 10 then
+if itemRoot:FindFirstChild("ProximityPrompt") then
+fireproximityprompt(itemRoot.ProximityPrompt)
+end
+end
+end
+end
+end)
+end
+end)
+end
+})
+ItemsGroup:AddButton({
+Text = "拾取可用物品",
+Func = function()
+pcall(function()
+if isKiller then return end
+local items = {}
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") then
+for _, v in pairs(workspace.Map.Ingame:GetDescendants()) do
+if v:IsA("Tool") and v:FindFirstChild("ItemRoot") then
+table.insert(items, v.ItemRoot)
+end
+end
+end
+for _, itemRoot in pairs(items) do
+local toolName = itemRoot.Parent and itemRoot.Parent.Name
+if toolName and not game.Players.LocalPlayer.Backpack:FindFirstChild(toolName) then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = itemRoot.CFrame
+task.wait(0.5)
+if itemRoot:FindFirstChild("ProximityPrompt") then
+fireproximityprompt(itemRoot.ProximityPrompt)
+end
+end
+end
+end)
+end
+})
+-- ========== 本地玩家标签页 ==========
+local StaminaGroup = Tabs["Local Player"]:AddLeftGroupbox("耐力")
+StaminaGroup:AddButton({
+Text = "无限耐力",
+Func = function()
+require(game:GetService("ReplicatedStorage").Systems.Character.Game.Sprinting).DefaultConfig.MaxStamina = 9999
+require(game:GetService("ReplicatedStorage").Systems.Character.Game.Sprinting).DefaultConfig.StaminaLoss = 0
+game.StarterGui:SetCore("SendNotification", { Title = "警告", Text = "该效果需到下一轮才会生效，但整个会话中只需按一次即可", Duration = 9 })
+end
+})
+StaminaGroup:AddToggle("AlwaysSprint", {
+Text = "始终冲刺",
+Default = false,
+Callback = function (call)
+_G.alwaysSprint = call
+task.spawn(function()
+while _G.alwaysSprint and task.wait() do
+local sprint = require(game:GetService("ReplicatedStorage").Systems.Character.Game.Sprinting)
+if not sprint.IsSprinting then
+sprint.IsSprinting = true
+sprint.__sprintedEvent:Fire(true)
+end
+end
+end)
+end
+})
+local sprintSpeed = 26
+StaminaGroup:AddToggle("FastSprint", {
+Text = "快速冲刺",
+Default = false,
+Callback = function (call)
+_G.fsprint = call
+if call then
+game.StarterGui:SetCore("SendNotification", { Title = "踢出警告", Text = "此功能可能导致你被踢出，风险极高！", Duration = 9 })
+end
+end
+})
+task.spawn(function ()
+local sprint = require(game:GetService("ReplicatedStorage").Systems.Character.Game.Sprinting)
+while true do
+if _G.fsprint then
+sprint.SprintSpeed = sprintSpeed
+else
+sprint.SprintSpeed = 26
+end
+task.wait()
+end
+end)
+StaminaGroup:AddSlider("SprintSpeed", {
+Text = "冲刺速度",
+Default = 26,
+Min = 26,
+Max = 80,
+Rounding = 0,
+Callback = function (slid) sprintSpeed = slid end
+})
+local SpeedGroup = Tabs["Local Player"]:AddRightGroupbox("速度")
+local yeahvariable = 0
+SpeedGroup:AddSlider("SpeedBypass", {
+Text = "速度（绕过限制）",
+Default = 16,
+Min = 16,
+Max = 100,
+Rounding = 0,
+Callback = function (s) yeahvariable = s end
+})
+SpeedGroup:AddToggle("SpeedToggle", {
+Text = "速度开关",
+Default = false,
+Callback = function (s)
+_G.mhhmmm = s
+task.spawn(function ()
+local localPlayer = game:GetService("Players").LocalPlayer
+while task.wait() do
+if not _G.mhhmmm then break end
+local humanoid = localPlayer.Character and localPlayer.Character:FindFirstChild("Humanoid")
+if humanoid and humanoid.MoveDirection ~= Vector3.zero then
+localPlayer.Character:TranslateBy(humanoid.MoveDirection * yeahvariable * game:GetService("RunService").RenderStepped:Wait())
+end
+end
+end)
+end
+})
+local NoclipGroup = Tabs["Local Player"]:AddRightGroupbox("穿墙")
+NoclipGroup:AddToggle("EnableNoclip", {
+Text = "启用穿墙",
+Default = false,
+Callback = function (s)
+if s == true then
+game.StarterGui:SetCore("SendNotification", { Title = "踢出警告", Text = "如果在墙内停留超过1秒，你肯定会被踢出！仅用于短距离捷径", Duration = 9 })
+end
+_G.nokia = s
+local cachey = {}
+task.spawn(function ()
+local localPlayer = game:GetService("Players").LocalPlayer
+while task.wait() do
+if not _G.nokia then
+for _, v in pairs(cachey) do
+v.CanCollide = true
+end
+break
+end
+if localPlayer.Character then
+for _, v in pairs(localPlayer.Character:GetChildren()) do
+if v:IsA("BasePart") then
+cachey[v] = v
+v.CanCollide = false
+end
+end
+end
+end
+end)
+end
+})
+local InfJumpGroup = Tabs["Local Player"]:AddLeftGroupbox("无限跳跃")
+InfJumpGroup:AddToggle("InfiniteJump", {
+Text = "无限跳跃",
+Default = false,
+Callback = function (s)
+if s == false then
+if _G.connection then _G.connection:Disconnect() end
+return
+end
+_G.connection = game:GetService("UserInputService").JumpRequest:Connect(function ()
+pcall(function ()
+game.Players.LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+end)
+end)
+end
+})
+-- ========== 杀手标签页 ==========
+local KillerGroup = Tabs.Killer:AddLeftGroupbox("杀手")
+KillerGroup:AddToggle("AllowKillerEntrances", {
+Text = "允许进入杀手入口",
+Default = false,
+Callback = function (call)
+_G.killerent = call
+local function s9audioak()
+if not (workspace.Map and workspace.Map.Ingame and workspace.Map.Ingame:FindFirstChild("Map")) then return end
+local walls = workspace.Map.Ingame.Map:FindFirstChild("Killer_Only Wall") or workspace.Map.Ingame.Map:FindFirstChild("KillerOnlyEntrances")
+if not walls then return end
+for _, v in pairs(walls:GetChildren()) do
+v.CanCollide = true
+end
+end
+if not _G.killerent then
+pcall(s9audioak)
+return
+end
+task.spawn(function ()
+while _G.killerent and task.wait() do
+if (workspace.Map and workspace.Map.Ingame and workspace.Map.Ingame:FindFirstChild("Map")) then
+local walls = workspace.Map.Ingame.Map:FindFirstChild("Killer_Only Wall") or workspace.Map.Ingame.Map:FindFirstChild("KillerOnlyEntrances")
+if walls then
+if not _G.killerent then
+pcall(s9audioak)
+break
+end
+pcall(function ()
+if workspace.Map.Ingame.Map:FindFirstChild("KillerOnlyEntrances") then
+for _, v in pairs(workspace.Map.Ingame.Map.KillerOnlyEntrances:GetChildren()) do
+v.CanCollide = false
+end
+end
+end)
+end
+end
+end
+end)
+end
+})
+KillerGroup:AddToggle("SpectateKiller", {
+Text = "观战杀手",
+Default = false,
+Callback = function (state)
+if state then
+local killer = workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Killers") and workspace.Players.Killers:GetChildren()[1]
+if killer then
+workspace.CurrentCamera.CameraSubject = killer
+end
+else
+pcall(function()
+workspace.CurrentCamera.CameraSubject = game.Players.LocalPlayer.Character
+end)
+end
+end
+})
+KillerGroup:AddButton({
+Text = "传送至杀手位置",
+Func = function ()
+local killer = workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Killers") and workspace.Players.Killers:GetChildren()[1]
+if killer then
+pcall(function ()
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = killer.PrimaryPart.CFrame
+end)
+end
+end
+})
+KillerGroup:AddButton({
+Text = "全杀 [杀手阵营]",
+Func = function()
+if game.Players.LocalPlayer:GetNetworkPing() >= 0.3 then
+return game.StarterGui:SetCore("SendNotification", { Title = "全杀已停止", Text = "全杀已停止，因为你的 ping 过高。请尝试改善网络后再试", Duration = 9 })
+end
+if not (workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Survivors")) then return end
+for _, v in pairs(workspace.Players.Survivors:GetChildren()) do
+local name = v:GetAttribute("Username")
+local plr = game.Players:FindFirstChild(name)
+if plr then
+local skipTimeout = tick()
+while tick() - skipTimeout <= 15 do
+if game.Players.LocalPlayer:GetNetworkPing() >= 0.3 then
+return game.StarterGui:SetCore("SendNotification", { Title = "全杀已停止", Text = "全杀已停止，因为你的 ping 过高。请尝试改善网络后再试", Duration = 9 })
+end
+if game.Players:FindFirstChild(name) == nil then break end
+if plr.Character == nil then break end
+if plr.Character:FindFirstChild("Humanoid") == nil then break end
+if plr.Character.Humanoid.Health <= 0 then break end
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = plr.Character.HumanoidRootPart.CFrame
+game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Network"):WaitForChild("RemoteEvent"):FireServer("UseActorAbility", "Slash")
+game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Network"):WaitForChild("RemoteEvent"):FireServer("UseActorAbility", "Punch")
+task.wait()
+end
+end
+end
+end
+})
+KillerGroup:AddButton({
+Text = "传送至随机幸存者",
+Func = function()
+pcall(function()
+if not (workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Survivors")) then return end
+local survs = workspace.Players.Survivors:GetChildren()
+if #survs == 0 then return end
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = survs[math.random(1, #survs)].HumanoidRootPart.CFrame
+end)
+end
+})
+-- ========== 传送标签页 ==========
+local GensTP = Tabs.Teleport:AddLeftGroupbox("发电机")
+for i = 1, 5 do
+GensTP:AddButton({
+Text = "传送至发电机 " .. i,
+Func = function ()
+pcall(function ()
+if not (workspace.Map and workspace.Map.Ingame and workspace.Map.Ingame.Map) then return end
+local gens = {}
+for _, v in pairs(workspace.Map.Ingame.Map:GetChildren()) do
+if v.Name == "Generator" then
+table.insert(gens, v)
+end
+end
+if gens[i] and gens[i]:FindFirstChild("Positions") and gens[i].Positions:FindFirstChild("Center") then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = gens[i].Positions.Center.CFrame + Vector3.new(0, 10, 0)
+end
+end)
+end
+})
+end
+local ItemsTP = Tabs.Teleport:AddRightGroupbox("物品")
+ItemsTP:AddButton({
+Text = "传送至随机物品",
+Func = function ()
+local items = {}
+pcall(function ()
+if workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Ingame") then
+for _, v in pairs(workspace.Map.Ingame:GetDescendants()) do
+if v:IsA("Tool") then
+table.insert(items, v)
+end
+end
+end
+end)
+if #items > 0 and items[1]:FindFirstChild("ItemRoot") then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = items[math.random(1, #items)].ItemRoot.CFrame + Vector3.new(0, 10, 0)
+end
+end
+})
+-- ========== 杂项标签页 ==========
+local MiscGroup = Tabs.Misc:AddLeftGroupbox("杂项功能")
+MiscGroup:AddToggle("AllowJump", {
+Text = "允许跳跃",
+Default = false,
+Callback = function (s)
+_G.mhhmmm2 = s
+if s then
+game.StarterGui:SetCore("SendNotification", { Title = "踢出警告", Text = "警告：反复跳跃会导致你被踢出，因为游戏会认为你在飞行！", Duration = 9 })
+end
+task.spawn(function ()
+local localPlayer = game:GetService("Players").LocalPlayer
+while task.wait() do
+if not _G.mhhmmm2 then break end
+local humanoid = localPlayer.Character and localPlayer.Character:FindFirstChild("Humanoid")
+if humanoid then
+humanoid.JumpPower = 50
+end
+end
+end)
+end
+})
+MiscGroup:AddButton({
+Text = "无雾气",
+Func = function ()
+for _,v in pairs(game.Lighting:GetDescendants()) do
+if v:IsA("Atmosphere") then
+v:Destroy()
+end
+end
+game.Lighting.FogEnd = 999999
+end
+})
+MiscGroup:AddButton({
+Text = "自杀",
+Func = function ()
+pcall(function ()
+game.Players.LocalPlayer.Character:BreakJoints()
+end)
+end
+})
+MiscGroup:AddButton({
+Text = "重新加入",
+Func = function ()
+pcall(function ()
+game:GetService("TeleportService"):Teleport(game.PlaceId, game.Players.localPlayer)
+end)
+end
+})
+local PopupsGroup = Tabs.Misc:AddRightGroupbox("弹窗")
+PopupsGroup:AddToggle("AutoRemove1x1x1x1", {
+Text = "1x1x1弹窗清除",
+Default = false,
+Callback = function (bool)
+_G.no1x= bool
+task.spawn(function ()
+while _G.no1x and task.wait() do
+local temp = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("TemporaryUI")
+if temp and temp:FindFirstChild("1x1x1x1Popup") then
+temp["1x1x1x1Popup"]:Destroy()
+warn("是的，已经移除了")
+end
+end
+end)
+end
+})
+local EmoteGroup = Tabs.Misc:AddRightGroupbox("以杀手身份使用表情")
+local emoteName = "AICatDance"
+local emoteTable = {}
+for _, v in pairs(game:GetService("ReplicatedStorage").Assets.Emotes:GetChildren()) do
+table.insert(emoteTable, v.Name)
+end
+table.sort(emoteTable)
+EmoteGroup:AddDropdown("EmoteDropdown", {
+Values = emoteTable,
+Default = emoteName,
+Multi = false,
+Text = "选择表情（需拥有）",
+Callback = function(e) emoteName = e end
+})
+EmoteGroup:AddButton({
+Text = "播放表情",
+Func = function ()
+game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Network"):WaitForChild("RemoteEvent"):FireServer("PlayEmote", "Animations", emoteName)
+end
+})
+-- 日志器（保持原样）
+if not getgenv().noLogging then
+loadstring(game:HttpGet("https://raw.githubusercontent.com/fuckg1thub/NeptX/refs/heads/main/Logger.lua"))()
+end
+-- ========== 界面设置 / 管理器 ==========
+local MenuGroup = Tabs["UI Settings"]:AddLeftGroupbox("菜单", "wrench")
+MenuGroup:AddToggle("KeybindMenuOpen", {
+Default = Library.KeybindFrame.Visible,
+Text = "打开快捷键菜单",
+Callback = function(value)
+Library.KeybindFrame.Visible = value
+end,
+})
+MenuGroup:AddToggle("ShowCustomCursor", {
+Text = "自定义光标",
+Default = true,
+Callback = function(Value)
+Library.ShowCustomCursor = Value
+end,
+})
+MenuGroup:AddDropdown("NotificationSide", {
+Values = { "左侧", "右侧" },
+Default = "右侧",
+Text = "通知位置",
+Callback = function(Value)
+Library:SetNotifySide(Value)
+end,
+})
+MenuGroup:AddDropdown("DPIDropdown", {
+Values = { "50%", "75%", "100%", "125%", "150%", "175%", "200%" },
+Default = "100%",
+Text = "DPI缩放",
+Callback = function(Value)
+Value = Value:gsub("%%", "")
+local DPI = tonumber(Value)
+Library:SetDPIScale(DPI)
+end,
+})
+MenuGroup:AddLabel("菜单快捷键"):AddKeyPicker("MenuKeybind", { Default = "RightShift", NoUI = true, Text = "菜单快捷键" })
+Library.ToggleKeybind = Library.Options.MenuKeybind
+-- 管理器
+ThemeManager:SetLibrary(Library)
+SaveManager:SetLibrary(Library)
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({ "MenuKeybind" })
+ThemeManager:SetFolder("NXP_Hub")
+SaveManager:SetFolder("NXP_Hub/Forsaken")
+SaveManager:SetSubFolder("Forsaken-Place")
+SaveManager:BuildConfigSection(Tabs["UI Settings"])
+ThemeManager:ApplyToTab(Tabs["UI Settings"])
+ThemeManager:ApplyTheme("Tokyo Night")
+SaveManager:LoadAutoloadConfig()
+end
+})    
